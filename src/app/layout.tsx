@@ -6,6 +6,8 @@ const flex = Google_Sans_Flex({
   variable: "--font-flex",
   subsets: ["latin"],
   axes: ["ROND", "wdth"],
+  // Next.js has no measures of this typeface to make one from.
+  adjustFontFallback: false,
 });
 
 const title = "Some: Simple, Opinionated Media Experience";
@@ -13,6 +15,8 @@ const description =
   "One small app for YouTube, YouTube Music, and the music and videos on your device. For Android and Windows. No account, no sign-in, no ads.";
 
 export const metadata: Metadata = {
+  // Links to the social image have to be whole ones, so they need to know where the site is.
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title,
   description,
   openGraph: { title, description, type: "website", siteName: "Some" },

@@ -1,0 +1,205 @@
+.story {
+  view-timeline: --screens block;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding-block: 5rem;
+}
+
+.names {
+  display: none;
+  position: relative;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.375rem;
+  border-radius: 2rem;
+  background: var(--color-ink);
+  color: var(--color-lime);
+  font-weight: 620;
+  text-align: center;
+}
+
+.names button {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  border-radius: 1.625rem;
+  padding: 0.75rem clamp(0.875rem, 2.2vw, 2rem);
+}
+
+.device {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.device img {
+  max-height: 80svh;
+  width: auto;
+  border-radius: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story {
+      height: 360svh;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding-block: 5svh 7rem;
+    }
+
+    .names {
+      display: grid;
+    }
+
+    /* The picked one, as in the switch between Video and Music in the app. */
+    .names::before {
+      content: "";
+      position: absolute;
+      inset: 0.375rem auto 0.375rem 0.375rem;
+      width: calc((100% - 0.75rem) / 3);
+      border-radius: 1.625rem;
+      background: var(--color-moss);
+      animation-name: pick;
+    }
+
+    .device {
+      /* The tallest a screen can be, and the widest. */
+      --tall: min(66svh, 44rem);
+      --wide: min(92vw, 74rem);
+      position: relative;
+      overflow: hidden;
+      display: block;
+      background: var(--color-night);
+      box-shadow: 0 0 0 clamp(5px, 0.55vw, 9px) #070a04;
+      animation-name: reshape;
+    }
+
+    .device img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      max-height: none;
+      border-radius: 0;
+    }
+
+    .names::before,
+    .device,
+    .device img {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --screens;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .device img:nth-child(1) {
+      animation-name: be-phone;
+    }
+
+    .device img:nth-child(2) {
+      animation-name: be-fold;
+    }
+
+    .device img:nth-child(3) {
+      animation-name: be-window;
+    }
+  }
+}
+
+@keyframes pick {
+  0%,
+  22% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  42%,
+  58% {
+    transform: translateX(100%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  78%,
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes reshape {
+  0%,
+  22% {
+    width: min(var(--wide), var(--tall) * 0.4867);
+    height: min(var(--wide) * 2.0546, var(--tall));
+    border-radius: 1.9rem;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  42%,
+  58% {
+    width: min(var(--wide), var(--tall) * 1.0712);
+    height: min(var(--wide) * 0.9335, var(--tall));
+    border-radius: 2rem;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  78%,
+  100% {
+    width: min(var(--wide), var(--tall) * 1.5238);
+    height: min(var(--wide) * 0.6563, var(--tall));
+    border-radius: 1.25rem;
+  }
+}
+
+@keyframes be-phone {
+  0%,
+  28% {
+    opacity: 1;
+  }
+
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes be-fold {
+  0%,
+  26% {
+    opacity: 0;
+  }
+
+  34%,
+  64% {
+    opacity: 1;
+  }
+
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes be-window {
+  0%,
+  62% {
+    opacity: 0;
+  }
+
+  70%,
+  100% {
+    opacity: 1;
+  }
+}

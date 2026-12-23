@@ -1,0 +1,345 @@
+.hero {
+  position: relative;
+  view-timeline: --hero block;
+}
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas {
+  display: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+/* ---- the headline, with the logo as one of its words ---- */
+
+.copy {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  padding-bottom: 6.5rem;
+}
+
+.title {
+  --size: min(21.5vw, 13svh);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.2em;
+  font-size: var(--size);
+}
+
+.title > span {
+  white-space: nowrap;
+}
+
+.break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.breakWide {
+  display: none;
+}
+
+.slot {
+  width: 2em;
+  height: 2em;
+  margin-block: 0.1em -0.62em;
+  margin-left: 0.09em;
+}
+
+.intro {
+  max-width: 34rem;
+}
+
+@media (min-width: 768px) {
+  .copy {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding-bottom: 6.5rem;
+  }
+
+  .title {
+    --size: min(14.4vw, 24.5svh);
+  }
+
+  .breakWide {
+    display: block;
+  }
+
+  .breakNarrow {
+    display: none;
+  }
+
+  .slot {
+    width: 1.9em;
+    height: 1.9em;
+    margin: 0.02em 0 0;
+  }
+
+  .intro {
+    position: absolute;
+    right: clamp(1.125rem, 3.2vw, 3.5rem);
+    bottom: 8.5rem;
+    width: min(31vw, 30rem);
+  }
+}
+
+/* ---- what the logo opens onto ---- */
+
+.reveal {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2rem 8rem;
+}
+
+.devices {
+  position: relative;
+}
+
+.window {
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.4vw, 1.375rem);
+  background: var(--color-night);
+}
+
+.phone {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .window {
+    display: none;
+  }
+
+  .phone {
+    display: block;
+    width: min(64vw, 18rem);
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .phone {
+    display: block;
+    position: absolute;
+    right: 4%;
+    bottom: -6%;
+    width: 21%;
+  }
+}
+
+.phoneBody {
+  overflow: hidden;
+  border-radius: 13% / 6.4%;
+  border: clamp(5px, 0.5vw, 8px) solid #070a04;
+  background: var(--color-night);
+}
+
+/* ---- the same, played by scrolling ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      height: 330svh;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+
+    .canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .fallback {
+      visibility: hidden;
+    }
+
+    .header,
+    .you,
+    .use,
+    .of,
+    .intro {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --hero;
+    }
+
+    .header {
+      animation-name: leave-up;
+      animation-range: contain 4% contain 16%;
+    }
+
+    .you {
+      animation-name: leave-up;
+      animation-range: contain 2% contain 22%;
+    }
+
+    .use {
+      animation-name: leave-up;
+      animation-range: contain 4% contain 24%;
+    }
+
+    .of {
+      animation-name: leave-side;
+      animation-range: contain 2% contain 24%;
+    }
+
+    .intro {
+      animation-name: leave-down;
+      animation-range: contain 1% contain 14%;
+    }
+
+    .reveal {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .devices {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding-bottom: 4svh;
+    }
+
+    /* The gap of the logo runs around the window too: whatever is behind it stays clear of it. */
+    .window {
+      width: min(74vw, 104svh);
+      box-shadow: 0 0 0 clamp(8px, 1vw, 16px) var(--color-lime);
+      animation-name: inflate;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --hero;
+      animation-range: contain 27% contain 58%;
+    }
+
+    .phone {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --hero;
+    }
+
+    .caption {
+      position: absolute;
+      inset-inline: 0;
+      animation-name: appear;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --hero;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  @supports (animation-timeline: view()) {
+    .phone {
+      width: min(66vw, 31svh);
+      animation-name: inflate;
+      animation-range: contain 27% contain 58%;
+    }
+
+    .phoneBody {
+      box-shadow: 0 0 0 10px var(--color-lime);
+    }
+
+    .devices {
+      padding-bottom: 17svh;
+    }
+
+    .caption {
+      bottom: calc(5.5rem + 5svh);
+      animation-range: contain 54% contain 68%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  @supports (animation-timeline: view()) {
+    .phone {
+      right: auto;
+      left: calc(50% + min(37vw, 52svh) - min(15.5vw, 24svh));
+      bottom: 13svh;
+      width: min(15.5vw, 24svh);
+      animation-name: rise;
+      animation-range: contain 54% contain 74%;
+    }
+
+    .phoneBody {
+      box-shadow: 0 0 0 clamp(8px, 1vw, 16px) var(--color-lime);
+    }
+
+    .caption {
+      top: 4.5svh;
+      animation-range: contain 60% contain 74%;
+    }
+  }
+}
+
+@keyframes leave-up {
+  to {
+    transform: translateY(-45svh);
+    opacity: 0;
+  }
+}
+
+@keyframes leave-side {
+  to {
+    transform: translateX(60vw);
+    opacity: 0;
+  }
+}
+
+@keyframes leave-down {
+  to {
+    transform: translateY(18svh);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes inflate {
+  from {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100svh) rotate(8deg);
+    animation-timing-function: cubic-bezier(0.2, 0, 0.2, 1);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

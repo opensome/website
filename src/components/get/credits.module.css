@@ -1,0 +1,78 @@
+.credits {
+  padding-block: clamp(8rem, 26svh, 16rem) clamp(6rem, 18svh, 11rem);
+  text-align: center;
+}
+
+.credits h3 {
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+}
+
+.credits dl {
+  display: grid;
+  gap: clamp(2rem, 3.4vw, 3.25rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.credits dt {
+  color: var(--color-lime-deep);
+  font-size: 1.125rem;
+  font-weight: 480;
+}
+
+.credits dd {
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.credits a {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s;
+}
+
+.credits a:hover {
+  text-decoration-color: currentColor;
+}
+
+.credits small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-lime-deep);
+  font-size: 1rem;
+  font-weight: 460;
+  letter-spacing: 0;
+}
+
+.credits > p {
+  max-width: 34rem;
+  margin: clamp(4rem, 8vw, 7rem) auto 0;
+  color: var(--color-lime-deep);
+  text-wrap: balance;
+}
+
+/* With room, the roles stand on one side of the middle and the names on the other. */
+@media (min-width: 640px) {
+  .credits dl > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: baseline;
+  }
+
+  .credits dt {
+    text-align: right;
+  }
+
+  .credits dd {
+    text-align: left;
+  }
+
+  .credits a {
+    margin-inline: 0;
+  }
+}

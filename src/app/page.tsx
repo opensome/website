@@ -1,4 +1,5 @@
 import { Experience } from "@/components/experience/experience";
+import { Get } from "@/components/get/get";
 import { Hero } from "@/components/hero/hero";
 import { Media } from "@/components/media/media";
 import { Opinionated } from "@/components/opinionated/opinionated";
@@ -14,9 +15,7 @@ export default function Page() {
         <Opinionated />
         <Media />
         <Experience />
-        {["get"].map((id) => (
-          <section key={id} id={id} className="h-[150svh] even:bg-ink" />
-        ))}
+        <Get />
       </main>
       <PagePlayer />
     </>

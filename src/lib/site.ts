@@ -1,5 +1,7 @@
 export const REPOSITORY = "https://github.com/opensome/some";
 
+export const LICENSE = `${REPOSITORY}/blob/main/LICENSE`;
+
 /** The releases the buttons lead to. Both apps are released on their own. */
 export const RELEASES = {
   android: { version: "0.26.0", url: `${REPOSITORY}/releases/latest` },

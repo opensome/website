@@ -25,7 +25,9 @@
 /* ---- the headline, with the logo as one of its words ---- */
 
 .copy {
-  flex: 1;
+  position: relative;
+  flex: 1 0 auto;
+  min-height: calc(100svh - 4.25rem);
   display: grid;
   align-content: center;
   gap: clamp(1rem, 3.4svh, 2rem);
@@ -162,6 +164,12 @@
       top: 0;
       height: 100svh;
       overflow-x: clip;
+    }
+
+    .copy {
+      position: static;
+      flex: 1;
+      min-height: 0;
     }
 
     /* The balloons reach over the end of the stage, so it doesn't cut them as the page moves on. */

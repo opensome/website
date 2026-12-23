@@ -28,6 +28,8 @@
     background: var(--color-lime);
     color: var(--color-ink);
     scrollbar-color: var(--color-ink) var(--color-lime);
+    /* Past the size of a laptop, everything grows with the screen, not just the headlines. */
+    font-size: calc(100% + max(0px, (min(100vw, 178svh) - 100rem) * 0.0075));
   }
 
   body {

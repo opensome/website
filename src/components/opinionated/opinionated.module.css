@@ -29,8 +29,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 1.16em;
-  font-size: min(8vw, 17svh);
+  height: 1.3em;
+  font-size: min(5.6vw, 17svh);
 }
 
 .line {
@@ -56,12 +56,16 @@
 
 @media (max-width: 767px) {
   .skipped li {
-    height: 2.1em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35em;
+    height: auto;
+    padding-block: 0.4em;
     font-size: 7.6vw;
   }
 
   .toast {
-    margin-left: 0.75rem;
+    margin-left: 0;
     padding: 0.5rem 0.875rem 0.5rem 0.625rem;
     font-size: 0.8125rem;
   }
@@ -71,6 +75,14 @@
   @supports (animation-timeline: view()) {
     .skipped li {
       view-timeline: --line block;
+    }
+
+    /* The words here come after the line, so it can take the whole width. */
+    @media (min-width: 768px) {
+      .skipped li {
+        height: 1.16em;
+        font-size: min(8vw, 17svh);
+      }
     }
 
     /* What is left of a skipped line is what is left of it on a seek bar. */
@@ -112,6 +124,17 @@
       box-shadow: 0 0 0 0.625rem var(--color-ink);
       animation-name: pop;
       animation-range: cover 45% cover 53%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  @supports (animation-timeline: view()) {
+    .skipped li {
+      flex-direction: row;
+      align-items: center;
+      height: 2.1em;
+      padding: 0;
     }
   }
 }

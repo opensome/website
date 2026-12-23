@@ -241,6 +241,21 @@
   }
 
   .bar {
-    padding-left: 1.25rem;
+    grid-template-columns: auto 1fr auto;
+    padding-left: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 639px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .seek {
+    grid-area: 2 / 1;
+  }
+
+  .get {
+    grid-area: 1 / 2 / span 2;
   }
 }

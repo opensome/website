@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* The logo's two colours, and the greens of the app's dark theme. */
+  --color-lime: #c8f07a;
+  --color-ink: #122000;
+  --color-lime-deep: #a9d758;
+  --color-mist: #eef8d8;
+  --color-night: #11140e;
+  --color-night-raised: #1e221a;
+  --color-moss: #3e4a34;
+  --color-leaf: #acd48f;
+  --color-on-night: #e2e4d9;
+  --color-on-night-dim: #c0c5b5;
+
+  --font-sans: var(--font-flex), "Google Sans", "Segoe UI", system-ui, sans-serif;
+
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121,
+    1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991,
+    0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background: var(--color-lime);
+    color: var(--color-ink);
+    scrollbar-color: var(--color-ink) var(--color-lime);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    font-variation-settings: "ROND" 40;
+    font-weight: 460;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-lime);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The type of the logo: heavy, round, and close together. */
+@utility display {
+  font-weight: 800;
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+@utility page-x {
+  padding-inline: clamp(1.125rem, 3.2vw, 3.5rem);
+}
+
+/* A button of the app: a pill whose corners tighten while it is pressed. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding-inline: 1.5rem;
+  border-radius: 1.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    border-radius 0.45s var(--ease-spring),
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-radius: 1.25rem;
+  }
+
+  &:active {
+    border-radius: 0.75rem;
+    transition-duration: 0.12s, 0.2s, 0.2s;
+  }
 }

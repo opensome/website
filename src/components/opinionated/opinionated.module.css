@@ -1,0 +1,159 @@
+/* The round corners of the ground show what is before it and after it. */
+.section {
+  background: linear-gradient(var(--color-lime) 50%, var(--color-mist) 50%);
+}
+
+.ground {
+  overflow: clip;
+  padding-block: clamp(6rem, 18svh, 12rem);
+  border-radius: clamp(2rem, 5vw, 5rem);
+  background: var(--color-ink);
+  color: var(--color-lime);
+}
+
+.opinion {
+  max-width: 24em;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  margin-left: auto;
+  font-size: clamp(1.375rem, 2.3vw, 2.25rem);
+  font-weight: 560;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
+.skipped {
+  margin-block: clamp(5rem, 16svh, 10rem);
+}
+
+.skipped li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1.16em;
+  font-size: min(8vw, 17svh);
+}
+
+.line {
+  white-space: nowrap;
+  text-decoration: line-through;
+  text-decoration-thickness: 0.09em;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1.5rem;
+  padding: 0.75rem 1.25rem 0.75rem 1rem;
+  border-radius: 1.5rem;
+  background: var(--color-moss);
+  color: var(--color-lime);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .skipped li {
+    height: 2.1em;
+    font-size: 7.6vw;
+  }
+
+  .toast {
+    margin-left: 0.75rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .skipped li {
+      view-timeline: --line block;
+    }
+
+    /* What is left of a skipped line is what is left of it on a seek bar. */
+    .skipped li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: max(0.5rem, 0.09em);
+      border-radius: 0.5rem;
+      background: var(--color-moss);
+    }
+
+    .skipped li::before,
+    .line,
+    .toast {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --line;
+    }
+
+    .skipped li::before {
+      transform-origin: left;
+      animation-name: unroll;
+      animation-range: cover 44% cover 52%;
+    }
+
+    .line {
+      text-decoration: none;
+      transform-origin: 0 52%;
+      animation-name: deflate;
+      animation-range: cover 38% cover 48%;
+    }
+
+    .toast {
+      position: absolute;
+      right: 0;
+      margin: 0;
+      box-shadow: 0 0 0 0.625rem var(--color-ink);
+      animation-name: pop;
+      animation-range: cover 45% cover 53%;
+    }
+  }
+}
+
+@keyframes deflate {
+  0% {
+    transform: none;
+    font-weight: 800;
+  }
+
+  30% {
+    transform: scale(1.01, 0.86);
+  }
+
+  90% {
+    transform: scale(1.04, 0.07);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.04, 0.05);
+    opacity: 0;
+  }
+}
+
+@keyframes unroll {
+  from {
+    transform: scaleX(0.55);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+}

@@ -1,0 +1,56 @@
+.title {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.07em;
+  font-size: min(14.2vw, 32svh);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+/* The balloon stands on the line the letters stand on. */
+.letter {
+  flex: none;
+  width: 0.98em;
+  height: 0.98em;
+  transform-origin: 100% 100%;
+}
+
+.rest {
+  padding-bottom: 0.045em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .title {
+      view-timeline: --title block;
+    }
+
+    .letter,
+    .rest {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --title;
+      animation-range: entry 10% cover 42%;
+    }
+
+    .letter {
+      animation-name: fill;
+    }
+
+    .rest {
+      animation-name: thicken;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scale(0.25);
+  }
+}
+
+@keyframes thicken {
+  from {
+    font-weight: 120;
+  }
+}

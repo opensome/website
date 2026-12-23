@@ -74,7 +74,8 @@ export function PagePlayer() {
   // Any other way of scrolling takes over from the player.
   useEffect(() => {
     const stop = (event: Event) => {
-      if (event.target instanceof Node && bar.current?.contains(event.target)) return;
+      // Keys and touches on the player are for the player. The wheel scrolls the page from there too.
+      if (event.type !== "wheel" && event.target instanceof Node && bar.current?.contains(event.target)) return;
       if (event instanceof KeyboardEvent && !/^(Arrow|Page|Home|End| )/.test(event.key)) return;
       target.current = null;
       setPlaying(false);

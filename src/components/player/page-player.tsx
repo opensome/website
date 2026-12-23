@@ -23,6 +23,7 @@ export function PagePlayer() {
   const [starts, setStarts] = useState<number[]>([]);
   const [chapter, setChapter] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
   const [hinted, setHinted] = useState<{ chapter: number; at: number } | null>(null);
   /** Where a seek is heading, in pixels from the top. */
   const target = useRef<number | null>(null);
@@ -54,6 +55,7 @@ export function PagePlayer() {
       const reached = share + (window.innerHeight * 0.5) / whole;
       const current = Math.max(0, starts.findLastIndex((start) => start <= reached));
       setChapter(current);
+      setEnded(window.scrollY >= whole - 2);
       bar.current?.style.setProperty("--at", String(share));
       if (time.current) time.current.textContent = `${clock(share * seconds)} / ${clock(seconds)}`;
       if (slider.current) {
@@ -133,7 +135,7 @@ export function PagePlayer() {
   }
 
   function toggle() {
-    if (!playing && window.scrollY >= length() - 2) window.scrollTo({ top: 0, behavior: "instant" });
+    if (!playing && ended) window.scrollTo({ top: 0, behavior: "instant" });
     target.current = null;
     setPlaying(!playing);
   }
@@ -150,11 +152,11 @@ export function PagePlayer() {
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? "Pause the page" : "Play the page"}
+        aria-label={playing ? "Pause the page" : ended ? "Play the page again" : "Play the page"}
         className={styles.play}
         data-playing={playing}
       >
-        <Icon name={playing ? "pause" : "play"} className="size-7" />
+        <Icon name={playing ? "pause" : ended ? "replay" : "play"} className="size-7" />
       </button>
 
       <p className={styles.title}>
@@ -210,7 +212,7 @@ export function PagePlayer() {
         onClick={(event) => {
           event.preventDefault();
           setPlaying(false);
-          seek(length());
+          seek((starts.at(-1) ?? 1) * length());
         }}
       >
         <Icon name="download" />

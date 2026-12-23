@@ -13,7 +13,7 @@ const STEP = 1 / 120;
 const MAX_STEPS = 5;
 
 const MOVE = { stiffness: 150, damping: 17 };
-const SHAPE = { stiffness: 260, damping: 9.5, neighbours: 2600, pressure: 5200 };
+const SHAPE = { stiffness: 240, damping: 9, neighbours: 2400, drag: 26, pressure: 420 };
 const POKE = { reach: 0.34, force: 5200 };
 
 type Body = {
@@ -56,6 +56,7 @@ export class SoftLogo {
     body.goal[1] = pose.y;
     body.goal[2] = pose.size * (body.pressed ? 0.86 : 1);
     body.goal[3] = pose.turn;
+    this.energy = 1;
   }
 
   /** Puts a balloon in place at once, `share` of its size. */
@@ -69,18 +70,6 @@ export class SoftLogo {
       body.points[i + 1] = body.at[1] + body.rest[i + 1] * body.at[2];
     }
     this.energy = 1;
-  }
-
-  /** Moves everything by a scroll or a resize without shaking it. */
-  shift(dx: number, dy: number) {
-    for (const body of this.bodies) {
-      body.at[0] += dx;
-      body.at[1] += dy;
-      for (let i = 0; i < body.points.length; i += 2) {
-        body.points[i] += dx;
-        body.points[i + 1] += dy;
-      }
-    }
   }
 
   point(at: { x: number; y: number } | null) {
@@ -137,7 +126,7 @@ export class SoftLogo {
       area += points[i] * points[next + 1] - points[next] * points[i + 1];
     }
     const squeeze = 1 - area / 2 / (body.restArea * size * size);
-    const pressure = Math.max(-0.4, Math.min(0.4, squeeze)) * SHAPE.pressure * size * 0.01;
+    const pressure = Math.max(-0.4, Math.min(0.4, squeeze)) * SHAPE.pressure * size;
     const reach = POKE.reach * size;
 
     // How far each point is from where it belongs, kept from before this step moves any.
@@ -159,8 +148,11 @@ export class SoftLogo {
       const tx = points[after] - points[before];
       const ty = points[after + 1] - points[before + 1];
       const length = Math.hypot(tx, ty) || 1;
-      fx += (ty / length) * pressure * 100;
-      fy -= (tx / length) * pressure * 100;
+      // Neighbours drag on each other, or short ripples would never die down.
+      fx += ((speeds[before] + speeds[after]) / 2 - speeds[i]) * SHAPE.drag;
+      fy += ((speeds[before + 1] + speeds[after + 1]) / 2 - speeds[i + 1]) * SHAPE.drag;
+      fx += (ty / length) * pressure;
+      fy -= (tx / length) * pressure;
 
       if (this.pointer) {
         const dx = points[i] - this.pointer.x;
@@ -177,7 +169,7 @@ export class SoftLogo {
       speeds[i + 1] += (fy - speeds[i + 1] * SHAPE.damping) * STEP;
       points[i] += speeds[i] * STEP;
       points[i + 1] += speeds[i + 1] * STEP;
-      if (this.obstacle) push(points, speeds, i, this.obstacle);
+      if (this.obstacle) push(body, i, this.obstacle);
       this.energy = Math.max(this.energy, Math.abs(speeds[i]) / 100, Math.abs(speeds[i + 1]) / 100);
     }
     this.energy = Math.max(this.energy, Math.abs(speed[0]) / 100, Math.abs(speed[1]) / 100);
@@ -316,33 +308,40 @@ function contains(points: Float32Array, x: number, y: number) {
   return inside;
 }
 
-/** Moves a point that is in the obstacle to its edge, and stops it there. */
-function push(points: Float32Array, speeds: Float32Array, i: number, box: Obstacle) {
+/**
+ * Moves a point that is in the obstacle to its edge, and stops it there. It leaves by one of the two
+ * sides its balloon is on, or a balloon the obstacle grows into would be torn in two.
+ */
+function push({ points, speeds, middle }: Body, i: number, box: Obstacle) {
   const halfWidth = box.width / 2;
   const halfHeight = box.height / 2;
   if (halfWidth < 1 || halfHeight < 1) return;
+  const sideX = Math.sign(middle[0]);
+  const sideY = Math.sign(middle[1]);
   const radius = Math.min(box.radius, halfWidth, halfHeight);
   const x = points[i] - (box.x + halfWidth);
   const y = points[i + 1] - (box.y + halfHeight);
-  const qx = Math.abs(x) - (halfWidth - radius);
-  const qy = Math.abs(y) - (halfHeight - radius);
-  const outside = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
-  const distance = outside + Math.min(Math.max(qx, qy), 0) - radius;
-  if (distance >= 0) return;
-  let nx: number;
-  let ny: number;
-  if (qx > 0 && qy > 0) {
-    nx = (Math.sign(x) * qx) / outside;
-    ny = (Math.sign(y) * qy) / outside;
-  } else if (qx > qy) {
-    nx = Math.sign(x) || 1;
-    ny = 0;
+  if (Math.abs(x) >= halfWidth || Math.abs(y) >= halfHeight) return;
+  const cornerX = x * sideX - (halfWidth - radius);
+  const cornerY = y * sideY - (halfHeight - radius);
+  let nx = 0;
+  let ny = 0;
+  let depth: number;
+  if (cornerX > 0 && cornerY > 0) {
+    const distance = Math.hypot(cornerX, cornerY);
+    if (distance >= radius) return;
+    nx = (sideX * cornerX) / distance;
+    ny = (sideY * cornerY) / distance;
+    depth = radius - distance;
+  } else if (cornerX > cornerY) {
+    nx = sideX;
+    depth = halfWidth - x * sideX;
   } else {
-    nx = 0;
-    ny = Math.sign(y) || 1;
+    ny = sideY;
+    depth = halfHeight - y * sideY;
   }
-  points[i] -= nx * distance;
-  points[i + 1] -= ny * distance;
+  points[i] += nx * depth;
+  points[i + 1] += ny * depth;
   const into = speeds[i] * nx + speeds[i + 1] * ny;
   if (into < 0) {
     speeds[i] -= nx * into;

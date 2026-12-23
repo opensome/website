@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   height: 1.3em;
-  font-size: min(5.6vw, 17svh);
+  font-size: min(5.2vw, 17svh);
 }
 
 .line {

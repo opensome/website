@@ -337,6 +337,13 @@
   }
 }
 
+/* Without scripts nothing draws the balloons, so the still logo stays. */
+@media (scripting: none) {
+  .fallback.fallback {
+    visibility: visible;
+  }
+}
+
 @keyframes leave-up {
   to {
     transform: translateY(-45svh);

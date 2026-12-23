@@ -223,6 +223,13 @@
   }
 }
 
+@media (max-width: 359px) {
+  .saves,
+  .film {
+    font-size: 0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-shown="true"] .ear span {
     animation:

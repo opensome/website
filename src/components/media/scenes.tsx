@@ -27,7 +27,7 @@ export function Tracks() {
     <div className={styles.film}>
       <Image src={film} alt="A film playing from the device" sizes="(min-width: 1024px) 62vw, 100vw" />
       <div className={styles.panel}>
-        <Choices title="Audio" options={["English · 5.1 surround", "Turkish · Stereo", "Japanese · Stereo"]} picked={0} />
+        <Choices title="Audio" options={["English · 5.1", "Turkish · Stereo", "Japanese · Stereo"]} picked={0} />
         <Choices title="Subtitles" options={["Off", "English", "Turkish"]} picked={2} />
       </div>
     </div>
@@ -59,7 +59,7 @@ export function Downloading() {
             {title}
             <small>{kind}</small>
           </span>
-          <span className={styles.share}>{share === 1 ? "Downloaded" : `${Math.round(share * 100)}%`}</span>
+          <span className={styles.share}>{share === 1 ? "Done" : `${Math.round(share * 100)}%`}</span>
         </li>
       ))}
     </ul>

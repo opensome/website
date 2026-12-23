@@ -233,6 +233,9 @@
     margin: 0;
     padding: 0.375rem 1.125rem 0.375rem 0.5rem;
     border-radius: 1.75rem;
+  }
+
+  .row:not([aria-selected="true"]) {
     background: var(--color-night);
   }
 

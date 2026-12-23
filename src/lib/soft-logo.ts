@@ -9,6 +9,15 @@ import { BALLOONS, SEAM_WIDTH, type LetterKey } from "./logo-data";
  */
 
 const LETTERS: LetterKey[] = ["S", "O", "M", "E"];
+
+/** The side of the disc each balloon is on, in the order of the letters. */
+export const SIDES = [
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+] as const;
+
 const STEP = 1 / 120;
 const MAX_STEPS = 5;
 

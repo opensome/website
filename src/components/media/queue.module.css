@@ -22,6 +22,7 @@
 
 .stage {
   position: relative;
+  width: 100%;
   overflow: hidden;
   aspect-ratio: 1 / 1.12;
   border-radius: clamp(0.875rem, 2vw, 1.75rem);
@@ -253,6 +254,7 @@
 @media (min-width: 768px) {
   .stage {
     aspect-ratio: 1600 / 1050;
+    max-height: max(18rem, 74svh);
   }
 }
 

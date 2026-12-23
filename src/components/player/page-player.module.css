@@ -201,6 +201,7 @@
     justify-content: space-between;
     width: auto;
     padding-top: 0.25rem;
+    white-space: nowrap;
   }
 
   .seek {
@@ -219,6 +220,12 @@
   .get {
     grid-area: 1 / 3 / span 2;
     padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .time {
+    display: none;
   }
 }
 

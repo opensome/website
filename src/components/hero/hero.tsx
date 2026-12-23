@@ -65,7 +65,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-          <p className={`${styles.caption} display text-center text-[clamp(1.75rem,3.4vw,3.5rem)]`}>
+          <p className={`${styles.caption} display text-center text-[clamp(min(1.75rem,7.6vw),3.4vw,3.5rem)]`}>
             One app in place of five.
           </p>
         </div>

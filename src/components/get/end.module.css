@@ -12,7 +12,7 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 2rem;
+  gap: clamp(1rem, 3.4svh, 2rem);
   min-height: 100svh;
   padding-block: 4rem 8rem;
 }
@@ -27,7 +27,7 @@
 }
 
 .slot {
-  width: min(82vw, 42svh);
+  width: min(82vw, 42svh, 100svh - 24rem);
   aspect-ratio: 1;
   justify-self: center;
 }
@@ -47,7 +47,7 @@
   .slot {
     grid-row: 1 / span 2;
     grid-column: 2;
-    width: min(39vw, 68svh);
+    width: min(39vw, 68svh, 100svh - 10.5rem);
   }
 
   .links {

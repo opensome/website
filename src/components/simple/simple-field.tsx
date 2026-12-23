@@ -126,9 +126,11 @@ export function SimpleField({ className }: { className?: string }) {
     function draw(at: number) {
       context!.setTransform(ratio, 0, 0, ratio, 0, 0);
       context!.clearRect(0, 0, width, height);
-      const radius = Math.min(width * 0.36, height * 0.25);
-      const middleX = width / 2;
-      const middleY = height * 0.58;
+      // On a low screen the logo comes together beside the words instead of under them.
+      const beside = height < 500 && width > height;
+      const radius = beside ? height * 0.3 : Math.min(width * 0.36, height * 0.25);
+      const middleX = width * (beside ? 0.76 : 0.5);
+      const middleY = height * (beside ? 0.4 : 0.58);
 
       for (const { app, column, row, used, place, chance } of all) {
         const field = fields[app];

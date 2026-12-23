@@ -22,6 +22,12 @@
   text-wrap: balance;
 }
 
+@media (max-height: 499px) and (orientation: landscape) {
+  .lines p {
+    max-width: 9em;
+  }
+}
+
 .canvas {
   position: absolute;
   inset: 0;

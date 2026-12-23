@@ -6,6 +6,8 @@ type Options = {
   canvas: HTMLCanvasElement;
   /** What the canvas covers. Pokes and presses anywhere on it reach the balloons. */
   stage: HTMLElement;
+  /** How much further than the stage the canvas reaches down, as a share of the stage's height. */
+  spill?: number;
   colour: string;
   /** How far the stage's part of the page has played, from 0 to 1. */
   progress: () => number;
@@ -16,7 +18,7 @@ type Options = {
 };
 
 /** Runs the balloons on a stage while it is on the screen and something moves. Returns how to stop. */
-export function runLogoStage({ canvas, stage, colour, progress, measure, aim, obstacle }: Options) {
+export function runLogoStage({ canvas, stage, spill = 0, colour, progress, measure, aim, obstacle }: Options) {
   const context = canvas.getContext("2d");
   if (!context) return () => {};
   const logo = new SoftLogo();
@@ -33,9 +35,10 @@ export function runLogoStage({ canvas, stage, colour, progress, measure, aim, ob
     const box = stage.getBoundingClientRect();
     size.width = box.width;
     size.height = box.height;
-    ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6_000_000 / (box.width * box.height)));
+    const tall = box.height * (1 + spill);
+    ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6_000_000 / (box.width * tall)));
     canvas.width = Math.round(box.width * ratio);
-    canvas.height = Math.round(box.height * ratio);
+    canvas.height = Math.round(tall * ratio);
     measure?.(size);
     aimed = -1;
     wake();
@@ -58,7 +61,7 @@ export function runLogoStage({ canvas, stage, colour, progress, measure, aim, ob
 
     const moving = logo.update(seconds);
     context!.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context!.clearRect(0, 0, size.width, size.height);
+    context!.clearRect(0, 0, size.width, size.height * (1 + spill));
     logo.draw(context!, colour);
     if (moving || shown < logo.bodies.length) wake();
   }

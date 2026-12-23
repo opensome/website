@@ -161,15 +161,16 @@
       position: sticky;
       top: 0;
       height: 100svh;
-      overflow: clip;
+      overflow-x: clip;
     }
 
+    /* The balloons reach over the end of the stage, so it doesn't cut them as the page moves on. */
     .canvas {
       display: block;
       position: absolute;
       inset: 0;
       width: 100%;
-      height: 100%;
+      height: 130%;
       pointer-events: none;
     }
 

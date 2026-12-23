@@ -41,6 +41,7 @@ export function HeroLogo({ className }: { className?: string }) {
     return runLogoStage({
       canvas,
       stage,
+      spill: 0.3,
       colour: "#122000",
       progress: () => {
         const box = section.getBoundingClientRect();

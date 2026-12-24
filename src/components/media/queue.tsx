@@ -5,9 +5,11 @@ import { useId, useRef, useState } from "react";
 import channelWide from "@/assets/desktop/channel.webp";
 import musicWide from "@/assets/desktop/home-music.webp";
 import videoWide from "@/assets/desktop/home-video.webp";
+import playlistWide from "@/assets/desktop/music-playlist.webp";
 import channelTall from "@/assets/mobile/channel.webp";
 import musicTall from "@/assets/mobile/home-music.webp";
 import videoTall from "@/assets/mobile/home-video.webp";
+import playlistTall from "@/assets/mobile/music-playlist.webp";
 import { Icon, type IconName } from "@/components/icon";
 import { shapePolygon } from "@/components/shape";
 import type { ShapeName } from "@/lib/shapes-data";
@@ -17,7 +19,6 @@ import styles from "./queue.module.css";
 type Item = {
   title: string;
   short: string;
-  text: string;
   icon: IconName;
   shape: ShapeName;
   playing: ShapeName;
@@ -37,7 +38,6 @@ const ITEMS: Item[] = [
   {
     title: "YouTube",
     short: "Videos, live streams and Shorts",
-    text: "Your subscriptions make a feed on Home, with channel and playlist pages and Watch later. The player has quality, speed and chapters, and picks up where you left off.",
     icon: "video",
     shape: "square",
     playing: "cookie4",
@@ -46,7 +46,6 @@ const ITEMS: Item[] = [
   {
     title: "YouTube Music",
     short: "Artists, albums and playlists",
-    text: "Browse the home page, search with filters, like songs and build a queue.",
     icon: "musicNote",
     shape: "clover4",
     playing: "cookie9",
@@ -55,7 +54,6 @@ const ITEMS: Item[] = [
   {
     title: "Your own files",
     short: "The music and videos on your device",
-    text: "Some plays what you already have. When a video holds several audio tracks or subtitles, you choose which.",
     icon: "folder",
     shape: "arch",
     playing: "gem",
@@ -64,7 +62,6 @@ const ITEMS: Item[] = [
   {
     title: "Downloads",
     short: "As video or as music",
-    text: "One tap saves a video or a song. It lands in your library, with its title, artist and cover in place.",
     icon: "download",
     shape: "pentagon",
     playing: "sunny",
@@ -73,7 +70,6 @@ const ITEMS: Item[] = [
   {
     title: "Song recognition",
     short: "On Android",
-    text: "Hold your phone near the music to find out what is playing. Then play it, download it or search for it.",
     icon: "equalizer",
     shape: "cookie9",
     playing: "softBurst",
@@ -82,11 +78,18 @@ const ITEMS: Item[] = [
   {
     title: "Subscriptions",
     short: "Without an account",
-    text: "Subscribe in the app, or bring your channels along: it reads and writes the same subscriptions.csv that YouTube exports.",
     icon: "subscriptions",
     shape: "cookie6",
     playing: "clover8",
     scene: <Screens wide={channelWide} tall={channelTall} alt="A channel's page, with its banner, tabs and videos" />,
+  },
+  {
+    title: "Playlists",
+    short: "Your own and the ones you save",
+    icon: "queueMusic",
+    shape: "clover8",
+    playing: "cookie12",
+    scene: <Screens wide={playlistWide} tall={playlistTall} alt="A playlist, with its cover and songs" />,
   },
 ];
 
@@ -95,7 +98,6 @@ export function Queue() {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
-  const item = ITEMS[current];
 
   function pick(next: number) {
     setCurrent(next);
@@ -128,10 +130,6 @@ export function Queue() {
               {scene}
             </div>
           ))}
-        </div>
-        <div key={current} className={styles.words}>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
         </div>
       </div>
 

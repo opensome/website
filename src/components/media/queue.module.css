@@ -60,33 +60,6 @@
   object-position: 0 0;
 }
 
-.words {
-  padding: 1.25rem 0.75rem 1rem;
-  animation: speak 0.5s var(--ease-out-soft);
-}
-
-@keyframes speak {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
-.words h3 {
-  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
-  font-weight: 520;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-}
-
-.words p {
-  max-width: 44rem;
-  margin-top: 0.5rem;
-  color: var(--color-on-night-dim);
-  font-size: 1.0625rem;
-  line-height: 1.45;
-}
-
 /* ---- the queue ---- */
 
 .next {
@@ -270,6 +243,19 @@
     display: flex;
     flex-direction: column;
   }
+
+  /* The stage grows where the list beside it is the taller of the two. */
+  .playing {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+  }
+
+  .stage {
+    flex: 1 0 min(100cqw * 1050 / 1600, max(18rem, 74svh));
+    aspect-ratio: auto;
+    max-height: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -305,9 +291,5 @@
   .scene[data-shown="true"],
   .cover {
     transition: none;
-  }
-
-  .words {
-    animation: none;
   }
 }

@@ -63,25 +63,41 @@
   color: var(--color-ink);
 }
 
+/* With a cover, it fills the card, under a scrim that keeps the song and the buttons legible. */
 .nowPlaying {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
   margin-top: 1rem;
   padding: 1rem;
   border-radius: 2rem;
-  background: #28331f;
-  color: var(--color-on-night);
+  color: #fff;
+  isolation: isolate;
 }
 
-.art {
-  display: grid;
-  place-items: center;
-  height: clamp(8rem, 15vw, 15rem);
-  border-radius: 1.25rem;
-  background: #2f4d1c;
-  color: var(--color-lime);
+.nowPlaying > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.nowPlaying::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4) 30%, rgb(0 0 0 / 0.9));
 }
 
 .nowPlaying p {
-  padding: 1rem 0.25rem;
+  padding: 0 0.25rem 0.75rem;
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.25;
@@ -89,6 +105,7 @@
 
 .nowPlaying small {
   display: block;
+  color: rgb(255 255 255 / 0.8);
   font-size: 1rem;
   font-weight: 440;
 }
@@ -104,7 +121,7 @@
   place-items: center;
   height: 3.5rem;
   border-radius: 1.75rem;
-  background: var(--color-moss);
+  background: rgb(255 255 255 / 0.2);
 }
 
 .controls span:nth-child(2) {

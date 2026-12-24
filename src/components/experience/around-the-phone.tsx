@@ -1,3 +1,5 @@
+import Image from "next/image";
+import cover from "@/assets/mobile/widget-cover.webp";
 import { Icon, type IconName } from "@/components/icon";
 import { shapePolygon } from "@/components/shape";
 import styles from "./around-the-phone.module.css";
@@ -34,12 +36,10 @@ export function AroundThePhone() {
             </span>
           </div>
           <div className={styles.nowPlaying}>
-            <div className={styles.art}>
-              <Icon name="musicNote" className="size-8" />
-            </div>
+            <Image src={cover} alt="" sizes="(min-width: 1024px) 38vw, (min-width: 640px) 50vw, 100vw" />
             <p>
-              Song title
-              <small>Artist</small>
+              Borderline
+              <small>Tame Impala</small>
             </p>
             <div className={styles.controls}>
               <span>
@@ -53,7 +53,7 @@ export function AroundThePhone() {
               </span>
             </div>
           </div>
-          <figcaption>Search and Now playing on the home screen.</figcaption>
+          <figcaption>On your home screen.</figcaption>
         </figure>
 
         <figure className={styles.shortcuts}>
@@ -72,7 +72,7 @@ export function AroundThePhone() {
             <Icon name="equalizer" className="size-7" />
             Identify music
           </div>
-          <figcaption>A Quick Settings tile that starts listening.</figcaption>
+          <figcaption>In Quick Settings.</figcaption>
         </figure>
 
         <figure className={styles.share}>
@@ -83,7 +83,7 @@ export function AroundThePhone() {
               { icon: "musicNote", label: "Download as music with Some" },
             ]}
           />
-          <figcaption>Share a link from anywhere, and Some plays it or saves it.</figcaption>
+          <figcaption>Share a link to Some.</figcaption>
         </figure>
 
         <figure className={styles.assistant}>
@@ -92,10 +92,7 @@ export function AroundThePhone() {
               <Icon name="mic" className="size-8" />
             </span>
           </div>
-          <figcaption>
-            Find, play and download by voice. The assistant is optional, off by default, and needs your own Gemini API
-            key.
-          </figcaption>
+          <figcaption>Find, play and download by voice, with your own Gemini API key.</figcaption>
         </figure>
       </div>
     </div>

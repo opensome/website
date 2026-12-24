@@ -25,9 +25,14 @@ function Choices({ title, options, picked }: { title: string; options: string[];
 export function Tracks() {
   return (
     <div className={styles.film}>
-      <Image src={film} alt="A film playing from the device" sizes="(min-width: 1024px) 62vw, 100vw" />
+      {/* It is cut to the stage's shape, so it is drawn wider than the stage. */}
+      <Image
+        src={film}
+        alt="A film playing from the device"
+        sizes="(min-width: 1024px) 74vw, (min-width: 768px) 118vw, 200vw"
+      />
       <div className={styles.panel}>
-        <Choices title="Audio" options={["English · 5.1", "Turkish · Stereo", "Japanese · Stereo"]} picked={0} />
+        <Choices title="Audio" options={["English", "Turkish", "Japanese"]} picked={0} />
         <Choices title="Subtitles" options={["Off", "English", "Turkish"]} picked={2} />
       </div>
     </div>
@@ -35,9 +40,9 @@ export function Tracks() {
 }
 
 const SAVES: { title: string; kind: string; shape: ShapeName; share: number; icon: "video" | "musicNote" }[] = [
-  { title: "Big Buck Bunny", kind: "Video · MP4, 1080p", shape: "square", share: 1, icon: "video" },
-  { title: "Sintel", kind: "Video · MP4, 720p", shape: "arch", share: 0.72, icon: "video" },
-  { title: "Elephants Dream", kind: "Music · M4A", shape: "cookie9", share: 0.34, icon: "musicNote" },
+  { title: "Big Buck Bunny", kind: "Video", shape: "square", share: 1, icon: "video" },
+  { title: "Sintel", kind: "Video", shape: "arch", share: 0.72, icon: "video" },
+  { title: "Elephants Dream", kind: "Music", shape: "cookie9", share: 0.34, icon: "musicNote" },
 ];
 
 /** Downloads, each with a ring that fills up around it. */

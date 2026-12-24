@@ -8,16 +8,17 @@ Writes:
   src/lib/logo-data.ts
   src/lib/shapes-data.ts
   src/app/icon.svg
+  src/app/apple-icon.png
 
 Usage (from the repository root):
-  pip install shapely
+  pip install shapely pillow
   python scripts/generate_shapes.py
 """
 import json
 import math
 from pathlib import Path
 
-from shapely import affinity
+from PIL import Image, ImageDraw
 from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
@@ -33,6 +34,12 @@ GAP = 0.033        # half the gap between quarters
 SQUEEZE = 0.13     # corner radius of each quarter
 SEAM = 0.05        # width of a seam
 OUTLINE_POINTS = 72
+
+# The disc's radius as a share of the icon's side. A tab shows the icon small, so there the logo fills
+# more of it. A phone cuts the other one to its own shape, so that keeps the room the app's icon has.
+TAB_DISC = 0.42
+TOUCH_DISC = 0.37
+TOUCH_SIZE = 180
 
 SEAMS = {
     "S": [
@@ -89,17 +96,32 @@ def resample(ring, n):
     return [line.interpolate(i / n, normalized=True).coords[0] for i in range(n)]
 
 
-def path_data(shape, scale, centre):
+def path_data(shape, scale, centre, tolerance=0.002, digits=1):
     parts = []
-    for polygon in getattr(shape.simplify(0.002), "geoms", [shape.simplify(0.002)]):
+    simple = shape.simplify(tolerance)
+    for polygon in getattr(simple, "geoms", [simple]):
         for ring in [polygon.exterior, *polygon.interiors]:
-            parts.append("M" + "L".join(f"{centre + x * scale:.1f} {centre + y * scale:.1f}"
+            parts.append("M" + "L".join(f"{centre + x * scale:.{digits}f} {centre + y * scale:.{digits}f}"
                                         for x, y in list(ring.coords)[:-1]) + "Z")
     return "".join(parts)
 
 
+def write_touch_icon(logo):
+    over = 8
+    side = TOUCH_SIZE * over
+    image = Image.new("RGB", (side, side), LIME)
+    draw = ImageDraw.Draw(image)
+    # The middle of the O lies inside its ring, so the larger pieces go first.
+    for polygon in sorted(logo.geoms, key=lambda piece: -piece.area):
+        for ring, colour in [(polygon.exterior, INK), *((hole, LIME) for hole in polygon.interiors)]:
+            draw.polygon([(side * (0.5 + x * TOUCH_DISC), side * (0.5 + y * TOUCH_DISC))
+                          for x, y in ring.coords], fill=colour)
+    image.resize((TOUCH_SIZE, TOUCH_SIZE), Image.LANCZOS).save(
+        ROOT / "src" / "app" / "apple-icon.png", optimize=True)
+
+
 def write_logo():
-    balloons, paths = {}, {}
+    balloons, paths, letters = {}, {}, []
     for letter, (sx, sy) in SIDES.items():
         body = balloon(sx, sy)
         seams = [{"points": rounded(bezier(*seam, 12)), "closed": False} for seam in SEAMS[letter]]
@@ -110,7 +132,9 @@ def write_logo():
             seams.append({"points": rounded(line), "closed": True})
             cuts.append(LineString(ring_line(90) + [ring_line(90)[0]]).buffer(SEAM / 2))
         balloons[letter] = {"outline": rounded(resample(body.exterior, OUTLINE_POINTS)), "seams": seams}
-        paths[letter] = path_data(body.difference(unary_union(cuts)), 100, 100)
+        # Each letter is cut on its own: a seam runs past its balloon's edge, into the next one.
+        letters.append(body.difference(unary_union(cuts)))
+        paths[letter] = path_data(letters[-1], 100, 100)
 
     (LIB / "logo-data.ts").write_text(
         HEADER
@@ -125,10 +149,9 @@ def write_logo():
         + f"export const LETTER_PATHS: Record<LetterKey, string> = {json.dumps(paths, separators=(',', ':'))};\n",
         encoding="utf-8")
 
-    whole = unary_union([balloon(*SIDES[k]) for k in SIDES])
-    cuts = [LineString(bezier(*seam, 60)).buffer(SEAM / 2) for k in SEAMS for seam in SEAMS[k]]
-    cuts.append(LineString(ring_line(90) + [ring_line(90)[0]]).buffer(SEAM / 2))
-    icon = path_data(whole.difference(unary_union(cuts)), 37, 50)
+    logo = unary_union(letters)
+    write_touch_icon(logo)
+    icon = path_data(logo, 100 * TAB_DISC, 50, tolerance=0.0005, digits=2)
     (ROOT / "src" / "app" / "icon.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" '
         f'fill="{LIME}"/><path fill="{INK}" fill-rule="evenodd" d="{icon}"/></svg>\n', encoding="utf-8")

@@ -1,4 +1,4 @@
-import { RELEASES } from "@/lib/site";
+import { getReleases } from "@/lib/releases";
 import { Icon } from "./icon";
 
 /** Where there is no room for the whole label, it is only read out. */
@@ -9,17 +9,24 @@ const COLOURS = {
   lime: "bg-lime text-ink hover:bg-[#d8f79a]",
 };
 
-export function DownloadLinks({ colour = "ink", className = "" }: { colour?: keyof typeof COLOURS; className?: string }) {
+export async function DownloadLinks({
+  colour = "ink",
+  className = "",
+}: {
+  colour?: keyof typeof COLOURS;
+  className?: string;
+}) {
+  const { android, windows } = await getReleases();
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
-      <a href={RELEASES.android.url} className={`pill max-sm:px-4 ${COLOURS[colour]}`}>
+      <a href={android.url} className={`pill max-sm:px-4 ${COLOURS[colour]}`}>
         <Icon name="android" />
         <span>
           <span className={START}>Get it for </span>
           Android
         </span>
       </a>
-      <a href={RELEASES.windows.url} className={`pill max-sm:px-4 ${COLOURS[colour]}`}>
+      <a href={windows.url} className={`pill max-sm:px-4 ${COLOURS[colour]}`}>
         <Icon name="window" />
         <span>
           <span className={START}>Get it for </span>

@@ -63,6 +63,10 @@ The screenshots are copies of those in the [app's repository](https://github.com
 
 The list in the Media chapter is `ITEMS` in `src/components/media/queue.tsx`. An item with a screenshot needs a wide one for computers and a tall one for phones.
 
+### An app that Some replaces
+
+The Simple chapter starts with one field of features for each. Its name goes in `APPS` in `src/components/simple/simple.tsx`, and its shape in `KINDS` in `simple-field.tsx`, in the same order. `spots()` there needs a place for each of the features that stay, five for an app. The hero's caption says how many apps there are.
+
 ### The logo, a shape or an icon
 
 Don't edit `logo-data.ts`, `shapes-data.ts`, `icon.svg` or `apple-icon.png` by hand. Change `scripts/generate_shapes.py`, which writes all four, and run it:

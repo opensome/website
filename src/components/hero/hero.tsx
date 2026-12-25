@@ -35,8 +35,8 @@ export function Hero() {
           </h1>
           <div className={styles.intro}>
             <p className="text-lg/snug font-medium md:text-xl/snug">
-              So here is just that part. YouTube, YouTube Music, and the music and videos on your device, in one small
-              app.
+              So here is just that part. YouTube, YouTube Music, your own music and videos, and file transfer, in one
+              small app.
             </p>
             <DownloadLinks className="mt-5" />
           </div>
@@ -66,7 +66,7 @@ export function Hero() {
             </div>
           </div>
           <p className={`${styles.caption} display text-center text-[clamp(min(1.75rem,7.6vw),3.4vw,3.5rem)]`}>
-            One app in place of five.
+            One app in place of six.
           </p>
         </div>
       </div>

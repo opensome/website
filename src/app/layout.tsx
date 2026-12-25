@@ -12,7 +12,7 @@ const flex = Google_Sans_Flex({
 
 const title = "Some: Simple, Opinionated Media Experience";
 const description =
-  "One small app for YouTube, YouTube Music, and the music and videos on your device. For Android and Windows. No account, no sign-in, no ads.";
+  "One small app for YouTube, YouTube Music, your own music and videos, and sending files between devices. For Android and Windows. No account, no sign-in, no ads.";
 
 export const metadata: Metadata = {
   // Links to the social image have to be whole ones, so they need to know where the site is.

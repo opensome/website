@@ -9,7 +9,7 @@ const INK = "#122000";
 const UNUSED = "#a5d352";
 
 /** Each app's features, one shape for each app. */
-const KINDS: ShapeName[] = ["square", "cookie9", "clover4", "pentagon", "sunny"];
+const KINDS: ShapeName[] = ["square", "cookie9", "clover4", "pentagon", "sunny", "arch"];
 const SIDE = 7;
 /** The places in a field, by row and column, of the features that get used. */
 const USED = [9, 17, 26, 36, 40];
@@ -30,7 +30,7 @@ function random(seed: number) {
   return value - Math.floor(value);
 }
 
-/** Spots inside the logo's balloons for the features that stay, the same number in each. */
+/** Spots inside the logo's balloons for the features that stay, the same number in each. At least one for each. */
 function spots() {
   return (Object.keys(BALLOONS) as LetterKey[]).flatMap((letter) => {
     const sideX = letter === "S" || letter === "M" ? -1 : 1;
@@ -43,6 +43,7 @@ function spots() {
       [0.8, 0.36],
       [0.36, 0.82],
       [0.4, 0.38],
+      [0.42, 0.2],
     ].map(([x, y]) => [x * sideX, y * sideY] as [number, number]);
   });
 }
@@ -70,7 +71,7 @@ function features(): Feature[] {
   return list.sort((a, b) => Number(a.used) - Number(b.used));
 }
 
-/** The features of five apps. The ones nobody uses fall off, and the rest become the logo. */
+/** The features of six apps. The ones nobody uses fall off, and the rest become the logo. */
 export function SimpleField({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 

@@ -96,3 +96,32 @@ export function Listening() {
     </div>
   );
 }
+
+const FILES: ShapeName[] = ["square", "arch", "pentagon"];
+
+/** Files on their way from a phone to a computer. */
+export function Sending() {
+  return (
+    <div className={styles.sending}>
+      <div className={styles.way}>
+        <span className={styles.device} style={{ clipPath: shapePolygon("cookie9") }}>
+          <Icon name="android" className="size-1/2" />
+        </span>
+        <div className={styles.files} aria-hidden="true">
+          {FILES.map((shape) => (
+            <span key={shape}>
+              <i style={{ clipPath: shapePolygon(shape) }} />
+            </span>
+          ))}
+        </div>
+        <span className={styles.device} style={{ clipPath: shapePolygon("cookie4") }}>
+          <Icon name="window" className="size-1/2" />
+        </span>
+      </div>
+      <p>
+        Any file, both ways.
+        <small>Straight over your own network.</small>
+      </p>
+    </div>
+  );
+}

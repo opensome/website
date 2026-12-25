@@ -13,7 +13,7 @@ import playlistTall from "@/assets/mobile/music-playlist.webp";
 import { Icon, type IconName } from "@/components/icon";
 import { shapePolygon } from "@/components/shape";
 import type { ShapeName } from "@/lib/shapes-data";
-import { Downloading, Listening, Tracks } from "./scenes";
+import { Downloading, Listening, Sending, Tracks } from "./scenes";
 import styles from "./queue.module.css";
 
 type Item = {
@@ -69,11 +69,19 @@ const ITEMS: Item[] = [
   },
   {
     title: "Song recognition",
-    short: "On Android",
+    short: "What is playing around you",
     icon: "equalizer",
     shape: "cookie9",
     playing: "softBurst",
     scene: <Listening />,
+  },
+  {
+    title: "File transfer",
+    short: "To devices with Some or LocalSend",
+    icon: "share",
+    shape: "sunny",
+    playing: "cookie7",
+    scene: <Sending />,
   },
   {
     title: "Subscriptions",

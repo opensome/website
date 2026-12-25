@@ -2,7 +2,7 @@ import { ChapterTitle } from "@/components/chapter-title";
 import { SimpleField } from "./simple-field";
 import styles from "./simple.module.css";
 
-const APPS = ["YouTube", "YouTube Music", "Local music", "Local video", "Song recognition"];
+const APPS = ["YouTube", "YouTube Music", "Local music", "Local video", "Song recognition", "File transfer"];
 
 export function Simple() {
   return (
@@ -11,7 +11,7 @@ export function Simple() {
         <ChapterTitle letter="S">imple</ChapterTitle>
         <p className="text-lg/snug font-medium md:text-xl/snug">
           I used a separate app for each of these: one for YouTube, one for YouTube Music, one for local music, one for
-          local video, and one for recognizing songs.
+          local video, one for recognizing songs, and one for sending files between devices.
         </p>
       </div>
 

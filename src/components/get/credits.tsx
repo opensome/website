@@ -5,7 +5,6 @@ type Credit = { role: string; names: { name: string; url: string }[]; note?: str
 
 const CREDITS: Credit[] = [
   { role: "YouTube", names: [{ name: "NewPipe Extractor", url: "https://github.com/TeamNewPipe/NewPipeExtractor" }] },
-  { role: "YouTube Music", names: [{ name: "InnerTubeX", url: "https://github.com/MetrolistGroup/innertubex" }] },
   { role: "Playback on Windows", names: [{ name: "mpv", url: "https://mpv.io" }] },
   {
     role: "Skipped segments",
@@ -18,6 +17,11 @@ const CREDITS: Credit[] = [
       { name: "SongRec", url: "https://github.com/marin-m/SongRec" },
       { name: "Audile", url: "https://github.com/AudileTeam/Audile" },
     ],
+  },
+  {
+    role: "File transfer",
+    names: [{ name: "LocalSend", url: "https://localsend.org" }],
+    note: "Its core, under the Apache License 2.0",
   },
   {
     role: "The film in the pictures",

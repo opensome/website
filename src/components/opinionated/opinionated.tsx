@@ -36,8 +36,8 @@ export function Opinionated() {
         <div className="grid gap-8 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-16">
           <p className="display text-[clamp(2.5rem,6.4vw,7rem)] text-balance">No account, no sign-in, no ads.</p>
           <p className="max-w-[34rem] text-lg/snug text-on-night md:text-xl/snug">
-            Subscriptions, search history and downloads stay on your device. In videos, sponsors, self-promotion and
-            reminders are skipped with SponsorBlock, and Undo takes you back.
+            Search history and downloads stay on your device, and your library goes only to the devices you pair with it.
+            In videos, sponsors, self-promotion and reminders are skipped with SponsorBlock, and Undo takes you back.
           </p>
         </div>
       </div>

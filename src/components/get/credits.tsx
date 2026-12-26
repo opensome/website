@@ -19,7 +19,7 @@ const CREDITS: Credit[] = [
     ],
   },
   {
-    role: "File transfer",
+    role: "File transfer and sync",
     names: [{ name: "LocalSend", url: "https://localsend.org" }],
     note: "Its core, under the Apache License 2.0",
   },

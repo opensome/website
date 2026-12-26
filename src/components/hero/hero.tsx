@@ -35,8 +35,8 @@ export function Hero() {
           </h1>
           <div className={styles.intro}>
             <p className="text-lg/snug font-medium md:text-xl/snug">
-              So here is just that part. YouTube, YouTube Music, your own music and videos, and file transfer, in one
-              small app.
+              So here is just that part. YouTube, YouTube Music, your own music and videos, and tools such as song
+              recognition and file transfer, in one small app.
             </p>
             <DownloadLinks className="mt-5" />
           </div>

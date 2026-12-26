@@ -63,6 +63,10 @@ The screenshots are copies of those in the [app's repository](https://github.com
 
 The list in the Media chapter is `ITEMS` in `src/components/media/queue.tsx`. An item with a screenshot needs a wide one for computers and a tall one for phones.
 
+### The tools
+
+They are under that list, in `src/components/media/tools.tsx`: two drawn ones, and screenshots of the others.
+
 ### An app that Some replaces
 
 The Simple chapter starts with one field of features for each. Its name goes in `APPS` in `src/components/simple/simple.tsx`, and its shape in `KINDS` in `simple-field.tsx`, in the same order. `spots()` there needs a place for each of the features that stay, five for an app. The hero's caption says how many apps there are.

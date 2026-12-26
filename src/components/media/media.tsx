@@ -1,5 +1,6 @@
 import { ChapterTitle } from "@/components/chapter-title";
 import { Queue } from "./queue";
+import { Tools } from "./tools";
 
 export function Media() {
   return (
@@ -13,6 +14,7 @@ export function Media() {
           </p>
         </div>
         <Queue />
+        <Tools />
       </div>
     </section>
   );

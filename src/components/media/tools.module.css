@@ -1,0 +1,104 @@
+.tools {
+  --edge: clamp(1.125rem, 3.2vw, 3.5rem);
+  --gap: clamp(1.25rem, 2.6vw, 3rem);
+  /* The frame around a screen. */
+  --frame: clamp(5px, 0.5vw, 8px);
+
+  margin-top: clamp(6rem, 20svh, 13rem);
+}
+
+.tools figcaption {
+  max-width: 27rem;
+  margin-top: 1.25rem;
+  font-weight: 480;
+  line-height: 1.35;
+}
+
+.tools strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* ---- the large ones ---- */
+
+.large {
+  display: grid;
+  gap: 2.5rem var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.card {
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: clamp(1.75rem, 3.2vw, 3rem);
+  background: var(--color-night);
+  color: var(--color-on-night);
+  /* What moves in it rests while it is off the screen. */
+  content-visibility: auto;
+}
+
+/* ---- the screens ---- */
+
+/* On a phone they are a strip, each as large as a phone in a hand. */
+.screens {
+  display: flex;
+  gap: 1.5rem;
+  margin: 2.5rem calc(var(--edge) * -1) 0;
+  padding: var(--frame) calc(var(--edge) + var(--frame));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: calc(var(--edge) + var(--frame));
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.screens figure {
+  flex: none;
+  width: min(66vw, 20rem);
+  scroll-snap-align: start;
+}
+
+.screens img {
+  width: 100%;
+  height: auto;
+  background: var(--color-night);
+  box-shadow: 0 0 0 var(--frame) #070a04;
+}
+
+.screens figcaption {
+  margin-inline: calc(var(--frame) * -1);
+}
+
+.phone {
+  border-radius: 13% / 6.4%;
+}
+
+.window {
+  border-radius: clamp(0.75rem, 1.4vw, 1.375rem);
+}
+
+@media (min-width: 768px) {
+  .large {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    aspect-ratio: 5 / 3;
+  }
+
+  /* As wide as they are for their height, so that all three are equally high. */
+  .screens {
+    display: grid;
+    grid-template-columns: 0.4867fr 1.5238fr 0.4867fr;
+    gap: calc(var(--gap) + var(--frame) * 2);
+    margin: clamp(3rem, 5vw, 5rem) 0 0;
+    padding: var(--frame);
+    overflow: visible;
+  }
+
+  .screens figure {
+    width: auto;
+  }
+}

@@ -119,7 +119,7 @@ export function Sending() {
         </span>
       </div>
       <p>
-        Any file, both ways.
+        Files, folders and text, both ways.
         <small>Straight over your own network.</small>
       </p>
     </div>

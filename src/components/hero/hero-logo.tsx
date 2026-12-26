@@ -17,7 +17,7 @@ export function HeroLogo({ className }: { className?: string }) {
     const section = canvas.closest("section")!;
     const stage = canvas.parentElement!;
     const slot = section.querySelector("[data-slot]")!;
-    const devices = [...section.querySelectorAll("[data-window], [data-phone]")];
+    const devices = [...section.querySelectorAll<HTMLElement>("[data-window], [data-phone]")];
     if (!motionAllowed()) return;
 
     /** The logo's place in the headline. It moves with nothing but the layout. */
@@ -25,8 +25,9 @@ export function HeroLogo({ className }: { className?: string }) {
 
     /** The box of the device that is growing out of the middle, with a gap around it. */
     function device() {
-      const box = devices.map((element) => element.getBoundingClientRect()).find((rect) => rect.width > 0);
-      if (!box) return null;
+      // The window, or the phone where there is no window. The phone beside a window isn't in the middle.
+      const box = devices.find((element) => element.offsetWidth > 0)?.getBoundingClientRect();
+      if (!box?.width) return null;
       const around = stage.getBoundingClientRect();
       const gap = clamp(around.width * 0.01, 8, 16);
       return {

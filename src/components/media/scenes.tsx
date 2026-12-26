@@ -71,20 +71,18 @@ export function Downloading() {
   );
 }
 
+/** What a shape turns into, one after the other. */
+const SHAPES = {
+  "--one": shapePolygon("cookie9"),
+  "--two": shapePolygon("softBurst"),
+  "--three": shapePolygon("clover8"),
+  "--four": shapePolygon("cookie12"),
+} as React.CSSProperties;
+
 /** What the phone shows while it listens for a song. */
 export function Listening() {
   return (
-    <div
-      className={styles.listening}
-      style={
-        {
-          "--one": shapePolygon("cookie9"),
-          "--two": shapePolygon("softBurst"),
-          "--three": shapePolygon("clover8"),
-          "--four": shapePolygon("cookie12"),
-        } as React.CSSProperties
-      }
-    >
+    <div className={styles.listening} style={SHAPES}>
       <div className={styles.ear}>
         <span />
         <Icon name="equalizer" className="relative size-[34%]" />
@@ -92,6 +90,29 @@ export function Listening() {
       <p>
         Listening…
         <small>Hold your phone near the music.</small>
+      </p>
+    </div>
+  );
+}
+
+/** A phone and a computer that were paired with a code, and are always the same shape since. */
+export function Syncing() {
+  return (
+    <div className={`${styles.sending} ${styles.syncing}`} style={SHAPES}>
+      <div className={styles.way}>
+        <span className={styles.device}>
+          <Icon name="android" className="size-1/2" />
+        </span>
+        <span className={styles.code} aria-hidden="true">
+          482 915
+        </span>
+        <span className={styles.device}>
+          <Icon name="window" className="size-1/2" />
+        </span>
+      </div>
+      <p>
+        Pair them once, and they stay the same.
+        <small>Likes, playlists, subscriptions and where you left off.</small>
       </p>
     </div>
   );

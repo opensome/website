@@ -13,7 +13,7 @@ import playlistTall from "@/assets/mobile/music-playlist.webp";
 import { Icon, type IconName } from "@/components/icon";
 import { shapePolygon } from "@/components/shape";
 import type { ShapeName } from "@/lib/shapes-data";
-import { Downloading, Tracks } from "./scenes";
+import { Downloading, Syncing, Tracks } from "./scenes";
 import styles from "./queue.module.css";
 
 type Item = {
@@ -82,6 +82,14 @@ const ITEMS: Item[] = [
     shape: "clover8",
     playing: "cookie12",
     scene: <Screens wide={playlistWide} tall={playlistTall} alt="A playlist, with its cover and songs" />,
+  },
+  {
+    title: "Sync",
+    short: "The same on all your devices",
+    icon: "sync",
+    shape: "cookie9",
+    playing: "softBurst",
+    scene: <Syncing />,
   },
 ];
 

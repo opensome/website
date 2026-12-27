@@ -59,6 +59,8 @@ Nothing to do. The download buttons ask GitHub for the newest Android and Window
 
 The screenshots are copies of those in the [app's repository](https://github.com/opensome/some/tree/main/assets/screenshots). Take new ones there, then copy them over the files of the same name in `src/assets/desktop` or `src/assets/mobile`.
 
+The desktop's `video-player.webp` has to show the moment in `film.webp`, 0:33 of Big Buck Bunny. In the Experience chapter, one turns into the other.
+
 ### What the app plays
 
 The list in the Media chapter is `ITEMS` in `src/components/media/queue.tsx`. An item with a screenshot needs a wide one for computers and a tall one for phones.
@@ -94,6 +96,6 @@ The website is licensed under [GPL-3.0](LICENSE), as the app is.
 
 - The film in the pictures is [Big Buck Bunny](https://peach.blender.org) by the Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - The icons are from [Material Symbols](https://fonts.google.com/icons) by Google, and the shapes from Compose's `MaterialShapes.kt` by The Android Open Source Project. Both are under the Apache License 2.0.
-- The cover in the widget is from *The Slow Rush* by Tame Impala. It and the other covers, thumbnails and channel pictures in the screenshots belong to their owners.
+- The cover in the widget is from *The Slow Rush*, and the one in the small window from *Currents*, both by Tame Impala. They and the other covers, thumbnails and channel pictures in the screenshots belong to their owners.
 
 Some is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube and YouTube Music are trademarks of Google LLC.

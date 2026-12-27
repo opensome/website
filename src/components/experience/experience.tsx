@@ -4,6 +4,7 @@ import phone from "@/assets/mobile/home-music.webp";
 import desktop from "@/assets/desktop/home-music.webp";
 import { ChapterTitle } from "@/components/chapter-title";
 import { AroundThePhone } from "./around-the-phone";
+import { OnTop } from "./on-top";
 import { ScreenSwitch } from "./screen-switch";
 import styles from "./experience.module.css";
 
@@ -34,6 +35,7 @@ export function Experience() {
         </div>
       </div>
 
+      <OnTop />
       <AroundThePhone />
     </section>
   );

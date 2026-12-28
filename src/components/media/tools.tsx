@@ -1,7 +1,7 @@
 import Image from "next/image";
 import cutWide from "@/assets/desktop/cut-tool.webp";
 import cutTall from "@/assets/mobile/cut-tool.webp";
-import detailsTall from "@/assets/mobile/edit-info-tool.webp";
+import downloaderTall from "@/assets/mobile/downloader-tool.webp";
 import toolsTall from "@/assets/mobile/tools.webp";
 import { Listening, Sending } from "./scenes";
 import styles from "./tools.module.css";
@@ -17,7 +17,7 @@ function Caption({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-/** What the app does besides playing. The first two are the large ones in the app as well. */
+/** What the app does besides playing. The first two are large in the app as well. */
 export function Tools() {
   return (
     <div className={styles.tools}>
@@ -64,17 +64,20 @@ export function Tools() {
             className={`${styles.phone} md:hidden`}
           />
           <Caption title="Cut">
-            Keep only the part you want of a song or a video. Or save just the sound of a video, or a copy without it.
+            Keep only the part you want of a song or a video. Other tools save just the sound of a video, or a copy
+            without it, and correct a song&apos;s title, artist, album and cover.
           </Caption>
         </figure>
         <figure>
           <Image
-            src={detailsTall}
-            alt="A song's cover, title, artist and album, ready to be corrected"
+            src={downloaderTall}
+            alt="The downloader on a phone, with a field for a link, downloads on their way and a finished one"
             sizes={PHONE}
             className={styles.phone}
           />
-          <Caption title="Song details">Correct the title, artist, album and cover.</Caption>
+          <Caption title="Downloader">
+            Large files and videos by their links. On Windows, a browser extension hands them over.
+          </Caption>
         </figure>
       </div>
     </div>

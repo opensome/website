@@ -54,6 +54,10 @@
   scrollbar-width: none;
 }
 
+.pair {
+  display: contents;
+}
+
 .screens figure {
   flex: none;
   width: min(66vw, 20rem);
@@ -88,14 +92,23 @@
     aspect-ratio: 5 / 3;
   }
 
-  /* As wide as they are for their height, so that all three are equally high. */
   .screens {
-    display: grid;
-    grid-template-columns: 0.4867fr 1.5238fr 0.4867fr;
-    gap: calc(var(--gap) + var(--frame) * 2);
+    flex-direction: column;
+    gap: clamp(3rem, 5vw, 5rem);
     margin: clamp(3rem, 5vw, 5rem) 0 0;
     padding: var(--frame);
     overflow: visible;
+  }
+
+  /* As wide as they are for their height, so that both are equally high. */
+  .pair {
+    display: grid;
+    grid-template-columns: 0.4867fr 1.5238fr;
+    gap: calc(var(--gap) + var(--frame) * 2);
+  }
+
+  .pair:nth-child(even) {
+    grid-template-columns: 1.5238fr 0.4867fr;
   }
 
   .screens figure {

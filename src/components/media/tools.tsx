@@ -1,12 +1,14 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import cutWide from "@/assets/desktop/cut-tool.webp";
+import recorderWide from "@/assets/desktop/screen-recorder-tool.webp";
 import cutTall from "@/assets/mobile/cut-tool.webp";
 import downloaderTall from "@/assets/mobile/downloader-tool.webp";
+import recorderTall from "@/assets/mobile/screen-recorder-tool.webp";
 import toolsTall from "@/assets/mobile/tools.webp";
 import { Listening, Sending } from "./scenes";
 import styles from "./tools.module.css";
 
-const PHONE = "(min-width: 768px) 19vw, 66vw";
+const PHONE = "(min-width: 768px) 23vw, 66vw";
 
 function Caption({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -14,6 +16,16 @@ function Caption({ title, children }: { title: string; children: React.ReactNode
       <strong>{title}</strong>
       {children}
     </figcaption>
+  );
+}
+
+/** A tool on a computer, or on a phone where there is no room for that. */
+function Screen({ wide, tall, alt }: { wide: StaticImageData; tall: StaticImageData; alt: string }) {
+  return (
+    <>
+      <Image src={wide} alt={alt} sizes="71vw" className={`${styles.window} max-md:hidden`} />
+      <Image src={tall} alt={alt} sizes={PHONE} className={`${styles.phone} md:hidden`} />
+    </>
   );
 }
 
@@ -41,44 +53,51 @@ export function Tools() {
       </div>
 
       <div className={styles.screens}>
-        <figure>
-          <Image
-            src={toolsTall}
-            alt="The tools on a phone, with a card for each of them"
-            sizes={PHONE}
-            className={styles.phone}
-          />
-          <Caption title="All of them">In a tab of their own.</Caption>
-        </figure>
-        <figure>
-          <Image
-            src={cutWide}
-            alt="A video that is being cut on a computer, with its preview, its times and a timeline"
-            sizes="58vw"
-            className={`${styles.window} max-md:hidden`}
-          />
-          <Image
-            src={cutTall}
-            alt="A video that is being cut on a phone, with its preview, its times and a timeline"
-            sizes={PHONE}
-            className={`${styles.phone} md:hidden`}
-          />
-          <Caption title="Cut">
-            Keep only the part you want of a song or a video. Other tools save just the sound of a video, or a copy
-            without it, and correct a song&apos;s title, artist, album and cover.
-          </Caption>
-        </figure>
-        <figure>
-          <Image
-            src={downloaderTall}
-            alt="The downloader on a phone, with a field for a link, downloads on their way and a finished one"
-            sizes={PHONE}
-            className={styles.phone}
-          />
-          <Caption title="Downloader">
-            Large files and videos by their links. On Windows, a browser extension hands them over.
-          </Caption>
-        </figure>
+        <div className={styles.pair}>
+          <figure>
+            <Image
+              src={toolsTall}
+              alt="The tools on a phone, with a card for each of them"
+              sizes={PHONE}
+              className={styles.phone}
+            />
+            <Caption title="All of them">In a tab of their own.</Caption>
+          </figure>
+          <figure>
+            <Screen
+              wide={recorderWide}
+              tall={recorderTall}
+              alt="The screen recorder, with what it records, a button to start and earlier recordings"
+            />
+            <Caption title="Screen recorder">
+              The whole screen, or a single window or app, with its sound and your voice. Cut the video right after.
+            </Caption>
+          </figure>
+        </div>
+        <div className={styles.pair}>
+          <figure>
+            <Screen
+              wide={cutWide}
+              tall={cutTall}
+              alt="A video that is being cut, with its preview, its times and a timeline"
+            />
+            <Caption title="Cut">
+              Keep only the part you want of a song or a video. Other tools save just the sound of a video, or a copy
+              without it, and correct a song&apos;s title, artist, album and cover.
+            </Caption>
+          </figure>
+          <figure>
+            <Image
+              src={downloaderTall}
+              alt="The downloader on a phone, with a field for a link, downloads on their way and a finished one"
+              sizes={PHONE}
+              className={styles.phone}
+            />
+            <Caption title="Downloader">
+              Large files and videos by their links. On Windows, a browser extension hands them over.
+            </Caption>
+          </figure>
+        </div>
       </div>
     </div>
   );
